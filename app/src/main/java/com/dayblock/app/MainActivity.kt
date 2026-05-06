@@ -7,9 +7,8 @@ import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.CalendarMonth
-import androidx.compose.material.icons.filled.DateRange
-import androidx.compose.material.icons.filled.Today
+import androidx.compose.material.icons.filled.Add
+import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
@@ -17,16 +16,13 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.tooling.preview.Preview
-import com.dayblock.app.ui.daily.DailyScreen
-import com.dayblock.app.ui.monthly.MonthlyScreen
+import androidx.navigation.compose.currentBackStackEntryAsState
+import androidx.navigation.compose.rememberNavController
+import com.dayblock.app.ui.navigation.NavGraph
+import com.dayblock.app.ui.navigation.bottomTabs
 import com.dayblock.app.ui.theme.DayBlockTheme
-import com.dayblock.app.ui.weekly.WeeklyScreen
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -40,42 +36,44 @@ class MainActivity : ComponentActivity() {
     }
 }
 
-private data class Tab(
-    val label: String,
-    val icon: ImageVector,
-)
-
-private val tabs = listOf(
-    Tab("오늘", Icons.Default.Today),
-    Tab("주간", Icons.Default.DateRange),
-    Tab("월간", Icons.Default.CalendarMonth),
-)
-
 @Composable
 private fun MainScreen() {
-    var selectedTab by remember { mutableIntStateOf(0) }
+    val navController = rememberNavController()
+    val backStackEntry by navController.currentBackStackEntryAsState()
+    val currentRoute = backStackEntry?.destination?.route
 
     Scaffold(
         modifier = Modifier.fillMaxSize(),
+        floatingActionButton = {
+            FloatingActionButton(onClick = { }) {
+                Icon(Icons.Default.Add, contentDescription = "일정 추가")
+            }
+        },
         bottomBar = {
             NavigationBar {
-                tabs.forEachIndexed { index, tab ->
+                bottomTabs.forEach { screen ->
                     NavigationBarItem(
-                        selected = selectedTab == index,
-                        onClick = { selectedTab = index },
-                        icon = { Icon(tab.icon, contentDescription = tab.label) },
-                        label = { Text(tab.label) },
+                        selected = currentRoute == screen.route,
+                        onClick = {
+                            navController.navigate(screen.route) {
+                                popUpTo(navController.graph.startDestinationId) {
+                                    saveState = true
+                                }
+                                launchSingleTop = true
+                                restoreState = true
+                            }
+                        },
+                        icon = { Icon(screen.icon, contentDescription = screen.label) },
+                        label = { Text(screen.label) },
                     )
                 }
             }
         },
     ) { innerPadding ->
-        val modifier = Modifier.padding(innerPadding)
-        when (selectedTab) {
-            0 -> DailyScreen()
-            1 -> WeeklyScreen()
-            2 -> MonthlyScreen()
-        }
+        NavGraph(
+            navController = navController,
+            modifier = Modifier.padding(innerPadding),
+        )
     }
 }
 
