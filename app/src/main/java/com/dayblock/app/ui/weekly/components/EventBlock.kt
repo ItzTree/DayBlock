@@ -1,6 +1,7 @@
 package com.dayblock.app.ui.weekly.components
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -14,19 +15,17 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.dayblock.app.ui.theme.CategoryColorUtil
-import com.dayblock.app.ui.theme.DayBlockTheme
 import com.dayblock.app.ui.weekly.model.DummyEvent
-import java.time.DayOfWeek
 
 @Composable
 fun EventBlock(
     event: DummyEvent,
     blockHeight: Dp,
+    onClick: () -> Unit = {},
     modifier: Modifier = Modifier,
 ) {
     val isDark = isSystemInDarkTheme()
@@ -59,6 +58,7 @@ fun EventBlock(
             .padding(start = 2.dp, end = 2.dp, top = 1.dp)
             .clip(RoundedCornerShape(4.dp))
             .background(colors.bg)
+            .clickable(onClick = onClick)
             .padding(horizontal = 5.dp, vertical = 3.dp),
     ) {
         Column {
@@ -82,16 +82,5 @@ fun EventBlock(
                 )
             }
         }
-    }
-}
-
-@Preview(showBackground = true)
-@Composable
-private fun EventBlockPreview() {
-    DayBlockTheme {
-        EventBlock(
-            event = DummyEvent("1", "알고리즘", "공학관 301", DayOfWeek.MONDAY, 9f, 10.5f, 220),
-            blockHeight = HOUR_HEIGHT * 1.5f,
-        )
     }
 }
