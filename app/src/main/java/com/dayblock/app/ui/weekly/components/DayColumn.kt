@@ -39,5 +39,10 @@ fun DayColumn(
                 modifier = Modifier.offset(y = offsetY),
             )
         }
+
+        if (isToday) {
+            CurrentTimeLine()
+        }
     }
+
 }
