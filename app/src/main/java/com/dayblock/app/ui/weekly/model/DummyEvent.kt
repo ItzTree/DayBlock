@@ -21,5 +21,6 @@ val dummyEvents = listOf(
     DummyEvent("6", "알고리즘", "공학관 301", DayOfWeek.THURSDAY, 9f, 10.5f, 220),
     DummyEvent("7", "동아리", "학생회관", DayOfWeek.FRIDAY, 17f, 19f, 285),
     DummyEvent("8", "점심 약속", null, DayOfWeek.SATURDAY, 12f, 13f, 80),
-    DummyEvent("9", "테스트", null, DayOfWeek.SATURDAY, 3f, 5f, 80)
+    DummyEvent("9", "테스트", null, DayOfWeek.SATURDAY, 14f, 16f, 80),
+    DummyEvent("10", "테스트2", null, DayOfWeek.SUNDAY, 14f, 16f, 152),
 )

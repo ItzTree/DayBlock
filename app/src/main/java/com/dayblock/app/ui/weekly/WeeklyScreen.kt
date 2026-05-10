@@ -4,18 +4,17 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.pager.HorizontalPager
+import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import com.dayblock.app.ui.weekly.components.DayColumn
 import com.dayblock.app.ui.weekly.components.DayHeader
 import com.dayblock.app.ui.weekly.components.TimeColumn
+import com.dayblock.app.ui.weekly.components.WeeklyAppBar
 import com.dayblock.app.ui.weekly.model.dummyEvents
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
@@ -26,33 +25,45 @@ import java.time.temporal.TemporalAdjusters
 @Composable
 fun WeeklyScreen(snackbarHostState: SnackbarHostState, scope: CoroutineScope) {
     val today = LocalDate.now()
-    var weekStart by remember {
-        mutableStateOf(today.with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY)))
-    }
+    val todayMonday = today.with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY))
+    val initialPage = 5200
+    val pagerState = rememberPagerState(initialPage = initialPage) { 10400 }
+    val currentWeekStart = todayMonday.plusWeeks((pagerState.currentPage - initialPage).toLong())
     val weekDays = listOf(
         DayOfWeek.MONDAY, DayOfWeek.TUESDAY, DayOfWeek.WEDNESDAY,
         DayOfWeek.THURSDAY, DayOfWeek.FRIDAY, DayOfWeek.SATURDAY, DayOfWeek.SUNDAY,
     )
 
     Column(modifier = Modifier.fillMaxSize()) {
-        DayHeader(
-            weekStartDate = weekStart,
-            onPreviousWeek = { weekStart = weekStart.minusWeeks(1) },
-            onNextWeek = { weekStart = weekStart.plusWeeks(1) },
+        WeeklyAppBar(
+            weekStartDate = currentWeekStart,
+            onTitleClick = {
+                scope.launch { pagerState.animateScrollToPage(initialPage) }
+            },
         )
-        Box(modifier = Modifier.weight(1f).verticalScroll(rememberScrollState())) {
-            Row {
-                TimeColumn()
-                weekDays.forEachIndexed { index, day ->
-                    val date = weekStart.plusDays(index.toLong())
-                    DayColumn(
-                        events = dummyEvents.filter { it.dayOfWeek == day },
-                        isToday = date == today,
-                        onEventClick = { event ->
-                            scope.launch { snackbarHostState.showSnackbar(event.title) }
-                        },
-                        modifier = Modifier.weight(1f),
-                    )
+        DayHeader(
+            weekStartDate = currentWeekStart,
+        )
+        val scrollState = rememberScrollState()
+        HorizontalPager(
+            state = pagerState,
+            modifier = Modifier.weight(1f),
+        ) { page ->
+            val weekStart = todayMonday.plusWeeks((page - initialPage).toLong())
+            Box(modifier = Modifier.fillMaxSize().verticalScroll(scrollState)) {
+                Row {
+                    TimeColumn()
+                    weekDays.forEachIndexed { index, day ->
+                        val date = weekStart.plusDays(index.toLong())
+                        DayColumn(
+                            events = dummyEvents.filter { it.dayOfWeek == day },
+                            isToday = date == today,
+                            onEventClick = { event ->
+                                scope.launch { snackbarHostState.showSnackbar(event.title) }
+                            },
+                            modifier = Modifier.weight(1f),
+                        )
+                    }
                 }
             }
         }
