@@ -31,9 +31,10 @@ fun WeeklyAppBar(
     modifier: Modifier = Modifier,
 ) {
     val colors = LocalDayBlockColors.current
-    val year = "${weekStartDate.year}"
-    val month = "${weekStartDate.monthValue}월"
-    val weekOfMonth = (weekStartDate.dayOfMonth - 1) / 7 + 1
+    val thursday = weekStartDate.plusDays(3)
+    val year = "${thursday.year}"
+    val month = "${thursday.monthValue}월"
+    val weekOfMonth = (thursday.dayOfMonth - 1) / 7 + 1
     val weekOrdinal = listOf("첫째", "둘째", "셋째", "넷째", "다섯째")
         .getOrElse(weekOfMonth - 1) { "${weekOfMonth}째" }
     val weekTitle = "$month $weekOrdinal 주"
