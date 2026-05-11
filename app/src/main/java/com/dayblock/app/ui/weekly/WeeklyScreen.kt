@@ -65,6 +65,7 @@ fun WeeklyScreen(snackbarHostState: SnackbarHostState, scope: CoroutineScope) {
                         DayColumn(
                             events = dummyEvents.filter { it.dayOfWeek == day },
                             isToday = date == today,
+                            isLastColumn = index == 6,
                             onEventClick = { event ->
                                 scope.launch { snackbarHostState.showSnackbar(event.title) }
                             },

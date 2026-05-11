@@ -53,7 +53,12 @@ fun DayHeader(
                         fontSize = 10.sp,
                         fontWeight = FontWeight.SemiBold,
                         letterSpacing = 0.4.sp,
-                        color = if (isToday) colors.today else colors.onSurfaceVar,
+                        color = when {
+                            isToday -> colors.today
+                            date.dayOfWeek == java.time.DayOfWeek.SUNDAY -> colors.today
+                            date.dayOfWeek == java.time.DayOfWeek.SATURDAY -> colors.primary
+                            else -> colors.onSurfaceVar
+                        },
                     )
                     if (isToday) {
                         Box(
