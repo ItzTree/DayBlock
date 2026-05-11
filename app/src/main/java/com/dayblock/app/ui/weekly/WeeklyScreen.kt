@@ -11,6 +11,8 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import com.dayblock.app.ui.weekly.components.AllDayBand
+import com.dayblock.app.ui.weekly.components.AllDayItem
 import com.dayblock.app.ui.weekly.components.DayColumn
 import com.dayblock.app.ui.weekly.components.DayHeader
 import com.dayblock.app.ui.weekly.components.TimeColumn
@@ -33,6 +35,10 @@ fun WeeklyScreen(snackbarHostState: SnackbarHostState, scope: CoroutineScope) {
         DayOfWeek.MONDAY, DayOfWeek.TUESDAY, DayOfWeek.WEDNESDAY,
         DayOfWeek.THURSDAY, DayOfWeek.FRIDAY, DayOfWeek.SATURDAY, DayOfWeek.SUNDAY,
     )
+    val dummyAllDayItems = listOf(
+        AllDayItem("석가탄신일", 0),
+        AllDayItem("팀 회식", 3),
+    )
 
     Column(modifier = Modifier.fillMaxSize()) {
         WeeklyAppBar(
@@ -44,6 +50,7 @@ fun WeeklyScreen(snackbarHostState: SnackbarHostState, scope: CoroutineScope) {
         DayHeader(
             weekStartDate = currentWeekStart,
         )
+        AllDayBand(items = dummyAllDayItems)
         val scrollState = rememberScrollState()
         HorizontalPager(
             state = pagerState,
