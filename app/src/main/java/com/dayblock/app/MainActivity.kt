@@ -4,27 +4,25 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material3.FloatingActionButton
-import androidx.compose.material3.Icon
-import androidx.compose.material3.NavigationBar
-import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import com.dayblock.app.ui.common.DayBlockFab
+import com.dayblock.app.ui.common.DayBlockTabBar
 import com.dayblock.app.ui.navigation.NavGraph
-import com.dayblock.app.ui.navigation.bottomTabs
 import com.dayblock.app.ui.theme.DayBlockTheme
 
 class MainActivity : ComponentActivity() {
@@ -47,40 +45,37 @@ private fun MainScreen() {
     val snackbarHostState = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
 
-    Scaffold(
-        modifier = Modifier.fillMaxSize(),
-        snackbarHost = { SnackbarHost(snackbarHostState) },
-        floatingActionButton = {
-            FloatingActionButton(onClick = { }) {
-                Icon(Icons.Default.Add, contentDescription = "일정 추가")
-            }
-        },
-        bottomBar = {
-            NavigationBar {
-                bottomTabs.forEach { screen ->
-                    NavigationBarItem(
-                        selected = currentRoute == screen.route,
-                        onClick = {
-                            navController.navigate(screen.route) {
-                                popUpTo(navController.graph.startDestinationId) {
-                                    saveState = true
-                                }
-                                launchSingleTop = true
-                                restoreState = true
+    Box (modifier = Modifier.fillMaxSize()) {
+        Scaffold(
+            modifier = Modifier.fillMaxSize(),
+            snackbarHost = { SnackbarHost(snackbarHostState) },
+            bottomBar = {
+                DayBlockTabBar(
+                    currentRoute = currentRoute,
+                    onTabSelected = { screen ->
+                        navController.navigate(screen.route) {
+                            popUpTo(navController.graph.startDestinationId) {
+                                saveState = true
                             }
-                        },
-                        icon = { Icon(screen.icon, contentDescription = screen.label) },
-                        label = { Text(screen.label) },
-                    )
-                }
-            }
-        },
-    ) { innerPadding ->
-        NavGraph(
-            navController = navController,
-            snackbarHostState = snackbarHostState,
-            scope = scope,
-            modifier = Modifier.padding(innerPadding),
+                            launchSingleTop = true
+                            restoreState = true
+                        }
+                    },
+                )
+            },
+        ) { innerPadding ->
+            NavGraph(
+                navController = navController,
+                snackbarHostState = snackbarHostState,
+                scope = scope,
+                modifier = Modifier.padding(innerPadding),
+            )
+        }
+        DayBlockFab(
+            onClick = {},
+            modifier = Modifier
+                .align(Alignment.BottomEnd)
+                .offset(x = (-18).dp, y = (-88).dp)
         )
     }
 }

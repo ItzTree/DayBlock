@@ -23,6 +23,8 @@ data class DayBlockColors(
     val headerBg: Color,
     val gridLine: Color,
     val gridLineStrong: Color,
+    val pillActive: Color,
+    val fabShadow: Color,
 )
 
 val LightDayBlockColors = DayBlockColors(
@@ -43,6 +45,8 @@ val LightDayBlockColors = DayBlockColors(
     headerBg = Color(0xFFFFFFFF),
     gridLine = Color(0xFFEEF0F2),
     gridLineStrong = Color(0xFFE1E3E7),
+    pillActive = Color(0xFF2A6DF4).copy(alpha = 0.10f),
+    fabShadow = Color(0xFF2A6DF4).copy(alpha = 0.35f),
 )
 
 val DarkDayBlockColors = DayBlockColors(
@@ -63,6 +67,8 @@ val DarkDayBlockColors = DayBlockColors(
     headerBg = Color(0xFF16181B),
     gridLine = Color(0xFF1B1D20),
     gridLineStrong = Color(0xFF23262A),
+    pillActive = Color(0xFF7AA6FF).copy(alpha = 0.18f),
+    fabShadow = Color.Black.copy(alpha = 0.5f),
 )
 
 val LocalDayBlockColors = staticCompositionLocalOf { LightDayBlockColors }
