@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.rememberScrollState
@@ -11,6 +12,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
 import com.dayblock.app.ui.weekly.components.AllDayBand
 import com.dayblock.app.ui.weekly.components.AllDayItem
 import com.dayblock.app.ui.weekly.components.DayColumn
@@ -57,7 +59,7 @@ fun WeeklyScreen(snackbarHostState: SnackbarHostState, scope: CoroutineScope) {
             modifier = Modifier.weight(1f),
         ) { page ->
             val weekStart = todayMonday.plusWeeks((page - initialPage).toLong())
-            Box(modifier = Modifier.fillMaxSize().verticalScroll(scrollState)) {
+            Box(modifier = Modifier.fillMaxSize().verticalScroll(scrollState).padding(top = 8.dp, bottom = 72.dp)) {
                 Row {
                     TimeColumn()
                     weekDays.forEachIndexed { index, day ->

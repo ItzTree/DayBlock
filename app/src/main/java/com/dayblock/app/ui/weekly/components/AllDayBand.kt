@@ -43,7 +43,7 @@ fun AllDayBand (
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Box(
-                modifier = Modifier.width(24.dp),
+                modifier = Modifier.width(32.dp),
                 contentAlignment = Alignment.Center,
             ) {
                 Text(

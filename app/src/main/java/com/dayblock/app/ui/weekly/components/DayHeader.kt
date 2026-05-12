@@ -37,7 +37,7 @@ fun DayHeader(
         Row(
             modifier = Modifier.fillMaxWidth().padding(top = 6.dp, bottom = 8.dp),
         ) {
-            Spacer(modifier = Modifier.width(24.dp))
+            Spacer(modifier = Modifier.width(32.dp))
             repeat(7) { index ->
                 val date = weekStartDate.plusDays(index.toLong())
                 val dayName = date.dayOfWeek.getDisplayName(TextStyle.SHORT, Locale.KOREAN)

@@ -1,20 +1,22 @@
 package com.dayblock.app.ui.weekly.components
 
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.width
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import kotlin.math.roundToInt
 import com.dayblock.app.ui.theme.LocalDayBlockColors
 
 val HOUR_HEIGHT = 44.dp
@@ -23,10 +25,14 @@ val HOUR_HEIGHT = 44.dp
 fun TimeColumn(modifier: Modifier = Modifier) {
     val colors = LocalDayBlockColors.current
     val gridLineColor = colors.gridLine
+    val density = LocalDensity.current
+    val hourHeightPx = with(density) { HOUR_HEIGHT.toPx() }
+    val labelOffsetPx = with(density) { 6.dp.toPx() }
 
-    Column(
+    Box(
         modifier = modifier
             .width(24.dp)
+            .height(HOUR_HEIGHT * 24)
             .drawBehind {
                 drawLine(
                     color = gridLineColor,
@@ -36,19 +42,19 @@ fun TimeColumn(modifier: Modifier = Modifier) {
                 )
             }
     ) {
-        repeat(24) { hour ->
-            Box(
-                modifier = Modifier.height(HOUR_HEIGHT),
-                contentAlignment = Alignment.TopCenter,
-            ) {
-                Text(
-                    text = "$hour",
-                    fontSize = 10.sp,
+        for (hour in 0..23) {
+            Text(
+                text = "$hour",
+                style = TextStyle(
+                    fontSize = 11.sp,
                     fontWeight = FontWeight.Medium,
                     color = colors.onSurfaceMuted,
-                    modifier = Modifier.offset(y = (-6).dp),
-                )
-            }
+                    fontFeatureSettings = "tnum",
+                ),
+                modifier = Modifier
+                    .align(Alignment.TopCenter)
+                    .offset { IntOffset(0, (hour * hourHeightPx - labelOffsetPx).roundToInt()) },
+            )
         }
     }
 }

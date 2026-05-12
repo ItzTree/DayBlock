@@ -5,7 +5,10 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
@@ -44,6 +47,7 @@ private fun MainScreen() {
     val currentRoute = backStackEntry?.destination?.route
     val snackbarHostState = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
+    val navBarBottom = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
 
     Box (modifier = Modifier.fillMaxSize()) {
         Scaffold(
@@ -75,7 +79,10 @@ private fun MainScreen() {
             onClick = {},
             modifier = Modifier
                 .align(Alignment.BottomEnd)
-                .offset(x = (-18).dp, y = (-88).dp)
+                .padding(
+                    end = 18.dp,
+                    bottom = navBarBottom + 64.dp + 16.dp
+                )
         )
     }
 }
